@@ -81,6 +81,31 @@
         gap: 10px 20px;
         padding-block: 12px;
       }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hamburger {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: var(--b);
+        background: var(--white);
+        box-shadow: 3px 3px 0 var(--ink);
+        padding: 10px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        display: block;
+        height: 3px;
+        margin: 4px 0;
+        background: var(--ink);
+        transition: transform 0.15s, opacity 0.15s;
+      }
+      .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; }
+      .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
       .logo {
         font-family: var(--mono);
         font-weight: 700;
@@ -638,6 +663,131 @@
         box-shadow: 3px 3px 0 var(--ink);
       }
 
+      /* stronger project previews */
+      .proj {
+        padding: 0;
+      }
+      .project-preview {
+        height: 176px;
+        border-bottom: var(--b);
+        background: var(--ink);
+        color: var(--paper);
+        overflow: hidden;
+        position: relative;
+        padding: 18px;
+      }
+      .preview-bank {
+        background:
+          linear-gradient(135deg, rgba(200,255,62,0.18), transparent 55%),
+          var(--ink);
+      }
+      .preview-ml {
+        background:
+          radial-gradient(circle at 82% 18%, rgba(255,79,163,0.45), transparent 24%),
+          linear-gradient(135deg, #17233a, var(--ink));
+      }
+      .preview-sql {
+        background:
+          linear-gradient(90deg, rgba(200,255,62,0.12) 1px, transparent 1px),
+          linear-gradient(rgba(200,255,62,0.12) 1px, transparent 1px),
+          var(--ink);
+        background-size: 24px 24px;
+      }
+      .preview-window {
+        height: 100%;
+        border: 2px solid var(--paper);
+        background: rgba(245,243,225,0.07);
+        padding: 12px;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+      }
+      .preview-window-bar {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+      .preview-window-bar i {
+        width: 8px;
+        height: 8px;
+        border: 1px solid var(--paper);
+        border-radius: 50%;
+      }
+      .preview-terminal-line {
+        display: block;
+        margin: 5px 0;
+        color: var(--lime);
+      }
+      .preview-chart {
+        height: 92px;
+        display: flex;
+        align-items: end;
+        gap: 8px;
+        border-left: 2px solid var(--paper);
+        border-bottom: 2px solid var(--paper);
+        padding: 10px 8px 0;
+      }
+      .preview-chart i {
+        flex: 1;
+        background: var(--lime);
+        border: 1px solid var(--ink);
+        height: var(--h);
+      }
+      .preview-metric {
+        position: absolute;
+        right: 28px;
+        bottom: 26px;
+        background: var(--pink);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+        padding: 5px 8px;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        box-shadow: 3px 3px 0 var(--paper);
+      }
+      .proj-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        min-height: 320px;
+      }
+      .project-impact {
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        margin: 10px 0 12px;
+        padding: 7px 9px;
+        border-left: 5px solid var(--lime);
+        background: rgba(200,255,62,0.18);
+      }
+      .cert {
+        padding: 0;
+        overflow: hidden;
+      }
+      .cert-thumb {
+        display: block;
+        height: 210px;
+        overflow: hidden;
+        border-bottom: var(--b);
+        background: var(--white);
+      }
+      .cert-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        transition: transform 0.2s;
+      }
+      .cert-thumb:hover img { transform: scale(1.025); }
+      .cert-copy {
+        padding: 20px;
+      }
+      .email-cta {
+        display: inline-flex;
+        margin-top: 14px;
+      }
+
       footer {
         margin-top: 80px;
         border-top: var(--b);
@@ -674,6 +824,35 @@
       @media (max-width: 560px) {
         body {
           font-size: 16px;
+        }
+        .nav .wrap {
+          position: relative;
+          flex-wrap: nowrap;
+        }
+        .nav-actions { margin-left: auto; }
+        .hamburger { display: block; }
+        .nav nav {
+          display: none;
+          position: absolute;
+          left: 16px;
+          right: 16px;
+          top: calc(100% + 1px);
+          background: var(--lime);
+          border: var(--b);
+          box-shadow: var(--sh);
+          padding: 8px;
+          z-index: 20;
+        }
+        .nav nav.open { display: block; }
+        .nav ul {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4px;
+        }
+        .nav ul a {
+          border: 2px solid var(--ink);
+          background: var(--white);
+          text-align: center;
         }
         .hero {
           padding-block: 36px 48px;
@@ -718,16 +897,21 @@
     <header class="nav">
       <div class="wrap">
         <a class="logo" href="#top">~/codebysoumitra</a>
-        <nav aria-label="Sections">
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#achievements">Achievements</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
+        <div class="nav-actions">
+          <nav id="navLinks" aria-label="Sections">
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#education">Education</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#achievements">Achievements</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+          <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -741,8 +925,8 @@
               <mark>Das.</mark>
             </h1>
             <p class="lede">
-              Third-year B.Tech CSE student building things for the web and exploring machine
-              learning. I write clean code, solve real problems and keep levelling up.
+              Final-year CSE student building full-stack and machine-learning projects.
+              Seeking a software engineering internship where I can ship useful products and grow quickly.
             </p>
             <div class="cta">
               <a class="btn" href="#projects">View projects</a>
@@ -788,8 +972,8 @@
             <span>Current CGPA</span>
           </div>
           <div class="stat">
-            <b>Final Year</b>
-            <span>Year B.Tech</span>
+            <b>3 Projects</b>
+            <span>Built and shipped</span>
           </div>
           <div class="stat">
             <b>2027</b>
@@ -925,6 +1109,15 @@
                 <span>Completed</span>
               </div>
               <div class="proj-body">
+                <div class="project-preview preview-bank" aria-label="Bank system terminal preview">
+                  <div class="preview-window">
+                    <div class="preview-window-bar"><i></i><i></i><i></i></div>
+                    <span class="preview-terminal-line">$ create-account --secure</span>
+                    <span>Account: ACC-2048</span>
+                    <span class="preview-terminal-line">✓ Transaction committed</span>
+                  </div>
+                  <span class="preview-metric">DAO + JDBC</span>
+                </div>
                 <h3>Bank Management System</h3>
                 <p>
                   A console-based banking application in Core Java, JDBC and MySQL. Supports account
@@ -932,6 +1125,7 @@
                   and account management, with custom exception handling, DAO architecture and
                   database transaction management.
                 </p>
+                <div class="project-impact">Case study focus: secure transactions and modular DAO design</div>
                 <div class="chips">
                   <span class="chip">Java</span>
                   <span class="chip">JDBC</span>
@@ -958,12 +1152,23 @@
                 <span>Live</span>
               </div>
               <div class="proj-body">
+                <div class="project-preview preview-ml" aria-label="Movie recommendation preview">
+                  <div class="preview-window">
+                    <div class="preview-window-bar"><i></i><i></i><i></i></div>
+                    <span class="preview-terminal-line">GET /recommendations</span>
+                    <span>1  Interstellar</span>
+                    <span>2  Inception</span>
+                    <span>3  Arrival</span>
+                  </div>
+                  <span class="preview-metric">TMDB API</span>
+                </div>
                 <h3>Movie Recommendation System</h3>
                 <p>
                   A content-based recommender that suggests movies using machine learning and live
                   data from the TMDB API. It analyses genre, cast and metadata to surface relevant
                   suggestions.
                 </p>
+                <div class="project-impact">Live product: ranking by genre, cast and metadata</div>
                 <div class="chips">
                   <span class="chip">Python</span>
                   <span class="chip">Machine Learning</span>
@@ -997,12 +1202,20 @@
                 <span>Case study</span>
               </div>
               <div class="proj-body">
+                <div class="project-preview preview-sql" aria-label="Pizza sales analytics chart">
+                  <div class="preview-chart" aria-hidden="true">
+                    <i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:54%"></i>
+                    <i style="--h:84%"></i><i style="--h:64%"></i><i style="--h:92%"></i>
+                  </div>
+                  <span class="preview-metric">MySQL analysis</span>
+                </div>
                 <h3>Pizza Sales Analysis</h3>
                 <p>
                   An end-to-end SQL analytics project on pizza sales data. Covers revenue analysis,
                   customer ordering behaviour, product popularity and sales trends using joins,
                   aggregations and business intelligence queries.
                 </p>
+                <div class="project-impact">Analytical focus: revenue, demand and ordering trends</div>
                 <div class="chips">
                   <span class="chip">SQL</span>
                   <span class="chip">MySQL</span>
@@ -1100,19 +1313,34 @@
           </div>
           <div class="ach">
             <article class="slab cert">
-              <span class="yr">02 Jun 2026</span>
-              <h3>Machine Learning Mastery</h3>
-              <p>DevTown × Microsoft Student Chapter, GNIT</p>
+              <a class="cert-thumb" href="cert1.jpg" target="_blank" rel="noopener" aria-label="Open Machine Learning Mastery certificate">
+                <img src="cert1.jpg" alt="Machine Learning Mastery certificate" />
+              </a>
+              <div class="cert-copy">
+                <span class="yr">02 Jun 2026</span>
+                <h3>Machine Learning Mastery</h3>
+                <p>DevTown × Microsoft Student Chapter, GNIT</p>
+              </div>
             </article>
             <article class="slab cert">
-              <span class="yr">Jul – Aug 2024</span>
-              <h3>Deep Learning, 100 hrs</h3>
-              <p>RCC Institute of Information Technology × MeitY, Govt. of India</p>
+              <a class="cert-thumb" href="cert3.jpg" target="_blank" rel="noopener" aria-label="Open Deep Learning certificate">
+                <img src="cert3.jpg" alt="Deep Learning training certificate" />
+              </a>
+              <div class="cert-copy">
+                <span class="yr">Jul – Aug 2024</span>
+                <h3>Deep Learning, 100 hrs</h3>
+                <p>RCC Institute × MeitY, Govt. of India</p>
+              </div>
             </article>
             <article class="slab cert">
-              <span class="yr">Aug 7–11, 2023</span>
-              <h3>AI Competency Workshop</h3>
-              <p>Intel Digital Readiness, AI for Future Workforce</p>
+              <a class="cert-thumb" href="cert4.jpg" target="_blank" rel="noopener" aria-label="Open AI Competency certificate">
+                <img src="cert4.jpg" alt="AI Competency workshop certificate" />
+              </a>
+              <div class="cert-copy">
+                <span class="yr">Aug 7–11, 2023</span>
+                <h3>AI Competency Workshop</h3>
+                <p>Intel Digital Readiness, AI for Future Workforce</p>
+              </div>
             </article>
           </div>
           <div class="slab leet">
@@ -1144,8 +1372,11 @@
               <h3>Let's connect.</h3>
               <p>
                 Whether you have a project in mind, want to collaborate, or just want to say hello,
-                my inbox is always open.
+                my inbox is open. I usually respond within 1–2 days.
               </p>
+              <a class="btn email-cta" href="mailto:soumitra.das.cse27@gmail.com?subject=Portfolio%20Enquiry">
+                Email me
+              </a>
               <div class="cta">
                 <a
                   class="btn white"
@@ -1195,6 +1426,31 @@
     </footer>
 
     <script>
+      (function () {
+        var hamburger = document.getElementById("hamburger");
+        var nav = document.getElementById("navLinks");
+        if (!hamburger || !nav) return;
+        function closeMenu() {
+          hamburger.classList.remove("open");
+          nav.classList.remove("open");
+          hamburger.setAttribute("aria-expanded", "false");
+          hamburger.setAttribute("aria-label", "Open navigation");
+        }
+        hamburger.addEventListener("click", function (event) {
+          event.stopPropagation();
+          var open = nav.classList.toggle("open");
+          hamburger.classList.toggle("open", open);
+          hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+          hamburger.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeMenu);
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 560) closeMenu();
+        });
+      })();
+
       (function () {
         var btn = document.getElementById("copy");
         var code = document.getElementById("mail");
